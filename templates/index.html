@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ app_name }}</title>
+    <meta name="description" content="A test Flask website with Telegram-powered live chat.">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="nav-wrap">
+            <a class="brand" href="/">{{ app_name }}</a>
+            <div class="nav-links">
+                <a href="#features">Features</a>
+                <a href="#demo">Demo</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-copy">
+                <p class="eyebrow">Python + Flask + Telegram</p>
+                <h1>A clean test site with live chat in the bottom right.</h1>
+                <p class="hero-text">
+                    Visitors can message from the website. You reply directly from Telegram, and replies appear inside the website chat.
+                </p>
+                <div class="hero-actions">
+                    <a class="btn primary" href="#demo">View demo</a>
+                    <button class="btn secondary" id="open-chat-from-hero" type="button">Open live chat</button>
+                </div>
+            </div>
+            <div class="hero-card" aria-label="Demo statistics">
+                <span class="card-label">Test app</span>
+                <h2>Telegram-backed support</h2>
+                <p>No admin dashboard needed for this version. Your Telegram bot is the operator console.</p>
+            </div>
+        </section>
+
+        <section class="section" id="features">
+            <div class="section-heading">
+                <p class="eyebrow">Features</p>
+                <h2>Ready for a free Render test deploy</h2>
+            </div>
+            <div class="feature-grid">
+                <article class="feature-card">
+                    <h3>Flask API</h3>
+                    <p>Routes handle chat sessions, visitor messages, message polling, and health checks.</p>
+                </article>
+                <article class="feature-card">
+                    <h3>Telegram replies</h3>
+                    <p>Reply to bot messages in Telegram or use the /reply command with a session ID.</p>
+                </article>
+                <article class="feature-card">
+                    <h3>Bottom chat bar</h3>
+                    <p>A small website-style widget stays fixed in the bottom right corner.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="section split" id="demo">
+            <div>
+                <p class="eyebrow">Demo flow</p>
+                <h2>Visitor sends. You answer from Telegram.</h2>
+                <p>
+                    Open the chat widget, send a message, then reply from Telegram. The frontend polls the Flask API for new replies.
+                </p>
+            </div>
+            <div class="steps">
+                <div><strong>1</strong><span>Visitor writes a chat message.</span></div>
+                <div><strong>2</strong><span>Flask sends it to your Telegram bot chat.</span></div>
+                <div><strong>3</strong><span>You reply in Telegram and it appears on the site.</span></div>
+            </div>
+        </section>
+
+        <section class="section contact" id="contact">
+            <p class="eyebrow">Contact</p>
+            <h2>Need help?</h2>
+            <p>Use the chat button at the bottom right.</p>
+        </section>
+    </main>
+
+    <div class="chat-widget" id="chat-widget" data-poll-seconds="{{ chat_poll_seconds }}">
+        <button class="chat-launcher" id="chat-launcher" type="button" aria-label="Open live chat">
+            <span class="chat-launcher-dot"></span>
+            Live chat
+        </button>
+
+        <section class="chat-panel" id="chat-panel" aria-label="Live chat window" hidden>
+            <header class="chat-header">
+                <div>
+                    <strong>Live chat</strong>
+                    <span>Reply from Telegram</span>
+                </div>
+                <button id="chat-close" type="button" aria-label="Close chat">×</button>
+            </header>
+
+            <div class="chat-profile" id="chat-profile">
+                <input id="chat-name" type="text" maxlength="80" placeholder="Your name">
+                <input id="chat-email" type="email" maxlength="120" placeholder="Email (optional)">
+                <button id="chat-start" type="button">Start chat</button>
+            </div>
+
+            <div class="chat-messages" id="chat-messages" aria-live="polite"></div>
+
+            <form class="chat-form" id="chat-form">
+                <input id="chat-input" type="text" maxlength="1500" autocomplete="off" placeholder="Type your message...">
+                <button type="submit">Send</button>
+            </form>
+        </section>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+</body>
+</html>

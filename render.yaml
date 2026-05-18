@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: telegram-live-chat-flask
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --workers 1 --threads 8 --timeout 120
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: APP_NAME
+        value: Telegram Live Chat Test
+      - key: FLASK_SECRET_KEY
+        generateValue: true
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_OWNER_CHAT_ID
+        sync: false
+      - key: ENABLE_TELEGRAM_POLLING
+        value: "true"
+      - key: CHAT_DB_PATH
+        value: data/chat.sqlite3
+      - key: CHAT_POLL_SECONDS
+        value: "2"
+      - key: MAX_MESSAGE_LENGTH
+        value: "1500"
